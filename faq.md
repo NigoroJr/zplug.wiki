@@ -4,7 +4,7 @@
 
 - **Zsh**
 
-    zplug is known to work with Zsh 5.0.x or above.
+    zplug is known to work with Zsh 4.3.9 or above.
 
 - **Git**
 
