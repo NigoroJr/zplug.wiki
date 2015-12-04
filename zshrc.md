@@ -62,3 +62,9 @@ else
     echo "Installed! Restart zsh"
 fi
 ```
+
+### Another person's settings
+
+- [mijime/dotfiles](https://github.com/mijime/dotfiles/blob/d10b40d448aa1387e856aaace2fc1ca3cd8fe2af/.zshrc)
+- [jedahan/dotfiles](https://github.com/jedahan/dotfiles/blob/5e05999eb01def82da4b7bade27e7568e1c202cb/home/.zshrc)
+- ...
