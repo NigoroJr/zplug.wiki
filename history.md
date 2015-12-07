@@ -1,5 +1,25 @@
 # Changelog
 
+### v1.0.0 (15/12/01)
+
+#### Version up
+
+- v1.0.0 released
+  - many refactorings
+
+#### Interactive selection
+
+- implement `--select` option to each commands
+- add unknown option error
+
+### v0.2.2 (15/11/29)
+
+#### Oh-my-zsh
+
+- add clean command
+- fix status command
+- support oh-my-zsh
+
 ### v0.2.1 (15/11/28)
 
 #### Update
