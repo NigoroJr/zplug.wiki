@@ -11,7 +11,7 @@
     Most of the features should work with Git 1.7 or above.
 
 - **Misc**
-   - `curl`
+   - `curl`/`wget` for getting from GitHub Releases
 
 ## Migrating from other plugin managers
 
