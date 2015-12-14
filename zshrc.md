@@ -74,4 +74,10 @@ zplug load --verbose
 - [mijime/dotfiles](https://github.com/mijime/dotfiles/blob/d10b40d448aa1387e856aaace2fc1ca3cd8fe2af/.zshrc)
 - [jedahan/dotfiles](https://github.com/jedahan/dotfiles/blob/5e05999eb01def82da4b7bade27e7568e1c202cb/home/.zshrc)
 - [Shougo/shougo-s-github](https://github.com/Shougo/shougo-s-github/blob/64d1ff893c12439bb0bfdd30b7e48519f8b5711b/.zshrc)
+- [vysakh0/dotfiles](https://github.com/vysakh0/dotfiles/blob/7e7df323709a967ce2a3a44a5fedd78b1245f5ae/zsh/zplug.zsh)
+- [yutakatay/dotfiles](https://github.com/yutakatay/dotfiles/blob/a9c1dad2b2e72e49445025b3866c08cf3bcffc00/.zshrc.zplug)
+- [apod/dotfiles](https://github.com/yutakatay/dotfiles/blob/a9c1dad2b2e72e49445025b3866c08cf3bcffc00/.zshrc.zplug)
+- [YOwatari/dotfiles](https://github.com/YOwatari/dotfiles/blob/707602e0b6815ea11c41e2dd5455554997fa6a0a/.cider/symlinks/zsh/.zshrc)
+- [miy4/dotfiles](https://github.com/miy4/dotfiles/blob/1227c28d6c4bab288f7aec2f730ae1b61dfaa081/zshrc#L260-L283)
+- [tasuten/dotfiles](https://github.com/tasuten/dotfiles/blob/2f1e1ccd5498228b01e53f2ed6ea73f02ec4a78e/.zshrc#L133-L151)
 - ...
