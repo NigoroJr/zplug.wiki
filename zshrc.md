@@ -2,7 +2,12 @@ This is an example `.zshrc` for zplug.
 
 ```zsh
 # Check if zplug is installed
-[[ -f ~/.zplug/zplug ]] || return
+[[ -d ~/.zplug ]] || {
+  curl -fLo ~/.zplug/zplug --create-dirs https://git.io/zplug
+  source ~/.zplug/zplug && zplug update --self
+}
+
+source ~/.zplug/zplug
 
 # Essential
 source ~/.zplug/zplug
