@@ -8,7 +8,7 @@ you with a sample `.zshrc` to get you started with your customization.
 * [Sample `.zshrc`](#sample-zshrc)
 
 ## Basic usage
-The very basic format to tell zplug to manage a plugin is:
+The very basic format telling zplug to manage a plugin is:
 
 ```zsh
 zplug "USERNAME/REPONAME"
