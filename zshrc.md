@@ -49,27 +49,26 @@ a list of available tags.
 * `as`
 * `of`
 * `from`
-* `at`
+* `at` and `commit`
 * `file`
 * `if`
 * `do`
 * `frozen`
-* `commit`
 * `nice`
 * `ignore`
 
 ### `as` tag
-Possible values: `plugin` `command`
+Possible values: `plugin`, `command`
 
 Default value: `plugin`
 
 #### `plugin`
-zplug will source `*.zsh` or `*.plugin.zsh` files in root of the project
-directory by default, unless a pattern is specified with the "of" tag.
+zplug will source `*.zsh` or `*.plugin.zsh` files in the root of the project
+directory by default, unless a pattern is specified with the `of` tag.
 
 ##### Examples
-The [zload](https://github.com/mollifier/zload) plugin lets you load functions
-as autoloading functions.
+* [mollifier/zload](https://github.com/mollifier/zload)
+    - lets you load functions as autoloading functions.
 
 ```zsh
 zplug "mollifier/zload", as:plugin
@@ -78,11 +77,12 @@ zplug "mollifier/zload"
 ```
 
 #### `command`
-zplug will see the plugin as a command and add it to `$PATH`.
+zplug will see the plugin as a command and adds it to `$PATH`.
 
 ##### Examples
-The [git-cal](https://github.com/k4rthik/git-cal) command lets you see a
-GitHub contribution-like callender with the `git-cal` command.
+* [k4rthik/git-cal](https://github.com/k4rthik/git-cal)
+    - lets you see a GitHub contribution-like calendar with the `git-cal`
+      command.
 
 ```zsh
 zplug "k4rthik/git-cal", as:command
@@ -92,20 +92,20 @@ zplug "k4rthik/git-cal", as:command
 Default value: `"*.zsh"`
 
 Use this tag if the file(s) you want to source do not match the default
-pattern or if there are directories that you want to add to your PATH.
+pattern or if there are directories that you want to add to your `$PATH`.
 
 #### Examples
 * [rupa/z](https://github.com/rupa/z)
     - make it easier to `cd` into "frecent" directories.
 * [rcmdnk/sentaku](https://github.com/rcmdnk/sentaku)
-    - easily make sentaku (selection, 選択) window in terminal
+    - easily make sentaku (selection, 選択) windows in terminal.
 * [tcnksm/docker-alias](https://github.com/tcnksm/docker-alias)
-    - Docker alias and functions
+    - Docker alias and functions.
 
 ```zsh
-# Source a file that isn't a .zsh files
+# Source a file that isn't a .zsh file
 zplug "rupa/z", of:z.sh
-# Specify relative directory to add to PATH
+# Specify relative directory to add to $PATH
 zplug "rcmdnk/sentaku", as:command, of:bin
 # Source someone else's zshrc
 zplug "tcnksm/docker-alias", of:zshrc
@@ -122,15 +122,15 @@ Possible values: `github`, `bitbucket`, `oh-my-zsh`, `gh-r`, `gist`,
 Default value: `github`
 
 * `github`
-    - if the repo is hosted on GitHub.
+    - the repo is hosted on GitHub.
 * `bitbucket`
-    - if the repo is hosted on Bitbucket.
+    - the repo is hosted on Bitbucket.
 * `oh-my-zsh`
-    - use plugins included in Oh My Zsh
+    - plugin is included in Oh My Zsh.
 * `gh-r`
     - grab binaries from GitHub Releases.
 * `gist`
-    - use file on GitHub Gist
+    - the file is on GitHub Gist.
 * `local`
     - have zplug manage files on your local file system
 
@@ -170,6 +170,15 @@ zplug "mollifier/anyframe", commit:4c23cb60
 zplug "petdance/ack2",      as:command, at:2.14
 ```
 
+### `if` tag
+Source or add to `$PATH` only if the conditions are met.
+
+#### Examples
+```zsh
+# Use lib/clipboard plugin only on Mac
+zplug "lib/clipboard", from:oh-my-zsh, if:"[[ $OSTYPE == *darwin* ]]"
+```
+
 ### `file` tag
 Use this tag if you have a specific name that you want to install the plugin
 as.
@@ -185,15 +194,6 @@ zplug "dominictarr/JSON.sh", if:"! which jq", file:jq
 zplug "b4b4r07/emoji-cli",   if:"which jq"
 ```
 
-### `if` tag
-Source or add to `$PATH` only if the conditions are met.
-
-#### Examples
-```zsh
-# Use lib/clipboard plugin only on Mac
-zplug "lib/clipboard", from:oh-my-zsh, if:"[[ $OSTYPE == *darwin* ]]"
-```
-
 ### `do` tag
 Specify commands to run after installation or update.
 
@@ -206,7 +206,7 @@ Specify commands to run after installation or update.
 zplug "tj/n", do:"PREFIX=$ZPLUG_HOME make install"
 # But this is probably better since zplug can remove it when uninstalling
 zplug "tj/n", as:command, of:bin/n
-# Make all .sh files executable and add them to PATH
+# Make all .sh files executable and add them to $PATH
 zplug "b4b4r07/hello_bitbucket", \
     as:command, \
     from:bitbucket, \
@@ -225,7 +225,7 @@ zplug "b4b4r07/enhancd", frozen:1, at:v1
 ```
 
 ### `nice` tag
-Possible values: an integer in range [-20, 19] (inclusive)
+Possible values: an integer in range \[`-20`, `19`\] (inclusive)
 
 Default value: `0`
 
@@ -249,8 +249,8 @@ Specify file(s) to ignore, relative to the project root. For oh-my-zsh plugins
 `$ZPLUG_HOME/repos/robbyrussell/oh-my-zsh`
 
 There is no need to specify the ignore tag if the plugin directory you want to
-load doesn't have any `*.zsh` files (e.g. only has files that start with an
-underscore like `_foo` for completion).
+load doesn't have any `*.zsh` files (for example, only has files that start
+with an underscore like `_foo` for completion).
 
 #### Examples
 ```zsh
