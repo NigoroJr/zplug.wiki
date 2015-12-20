@@ -262,6 +262,21 @@ zplug "plugins/golang", from:oh-my-zsh, ignore:oh-my-zsh.sh, nice:10
 zplug "plugins/adb", from:oh-my-zsh
 ```
 
+## Dependencies
+You can specify the order in which plugins are installed and loaded.
+
+Use pipes `|` to express dependencies.
+
+```zsh
+zplug "b4b4r07/emoji-cli", if:"which jq"
+# This can be rewritten as the following
+zplug "stedolan/jq", \
+    as:command, \
+    file:jq, \
+    from:gh-r \
+    | zplug "b4b4r07/emoji-cli"
+```
+
 ## Sample `.zshrc`
 This is an example `.zshrc` for zplug that demonstrates the use of various
 tags.
