@@ -39,12 +39,12 @@ antigen                                            | zplug
 
 ## How do I migrate from zgen?
 
-zgen                                          | zplug
----                                           | ---
-`source ~/.zgen/zgen.zsh`                     | `source ~/.zplug/zplug`
-`zgen load zsh-users/zsh-syntax-highlighting` | `zplug zsh-users/zsh-syntax-highlighting`
-`zgen oh-my-zsh; zgen oh-my-zsh plugins/git`  | `zplug plugins/git, from:oh-my-zsh`
-`zgen update`                                 | `zplug update`
-`zgen selfupdate`                             | `zplug update --self`
-`zgen reset`                                  | `zplug clear`
-`zgen saved`                                  | `zplug check`
+zgen                                               | zplug
+---                                                | ---
+`source ~/.zgen/zgen.zsh`                          | `source ~/.zplug/zplug`
+`zgen load zsh-users/zsh-syntax-highlighting`      | `zplug zsh-users/zsh-syntax-highlighting`
+`zgen oh-my-zsh` <br> `zgen oh-my-zsh plugins/git` | `zplug plugins/git, from:oh-my-zsh`
+`zgen update`                                      | `zplug update`
+`zgen selfupdate`                                  | `zplug update --self`
+`zgen reset`                                       | `zplug clear`
+`zgen saved`                                       | `zplug check`
