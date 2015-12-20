@@ -47,4 +47,3 @@ zgen                                               | zplug
 `zgen update`                                      | `zplug update`
 `zgen selfupdate`                                  | `zplug update --self`
 `zgen reset`                                       | `zplug clear`
-`zgen saved`                                       | `zplug check`
