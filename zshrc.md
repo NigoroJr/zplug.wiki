@@ -2,6 +2,11 @@ This page describes how to manage plugins with zplug. We will go over the
 available tags and some features such as expressing dependencies, and provide
 you with a sample `.zshrc` to get you started with your customization.
 
+* [Basic Usage](#basic-usage)
+* [Using Tags](#tags)
+* [Expressing Dependencies](#dependencies)
+* [Sample `.zshrc`](#sample-zshrc)
+
 ## Basic usage
 The very basic format to tell zplug to manage a plugin is:
 
