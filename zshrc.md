@@ -1,3 +1,268 @@
+This page describes how to manage plugins with zplug. We will go over the
+available tags and some features such as expressing dependencies, and provide
+you with a sample `.zshrc` to get you started with your customization.
+
+## Basic usage
+The very basic format to tell zplug to manage a plugin is:
+
+```zsh
+zplug "USERNAME/REPONAME"
+```
+
+This needs to go after sourcing zplug and before calling `zplug load`. The
+following example shows this in action, as well as a useful mechanism to
+download zplug automatically if it's not installed.
+
+#### Examples
+```zsh
+# Check if zplug is installed
+[[ -d ~/.zplug ]] || {
+  curl -fLo ~/.zplug/zplug --create-dirs https://git.io/zplug
+  source ~/.zplug/zplug && zplug update --self
+}
+
+# Essential
+source ~/.zplug/zplug
+
+# Make sure to use double quotes to prevent shell expansion
+zplug "zsh-users/zsh-syntax-highlighting"
+
+# Add a bunch more of your favorite plugins!
+
+# Install plugins that have not been installed yet
+if ! zplug check --verbose; then
+    printf "Install? [y/N]: "
+    if read -q; then
+        echo; zplug install
+    else
+        echo
+    fi
+fi
+
+zplug load
+```
+
+## Tags
+You can use tags to customize the behavior of zplug. Here is
+a list of available tags.
+
+* `as`
+* `of`
+* `from`
+* `at`
+* `file`
+* `if`
+* `do`
+* `frozen`
+* `commit`
+* `nice`
+* `ignore`
+
+### `as` tag
+Possible values: `plugin` `command`
+
+Default value: `plugin`
+
+#### `plugin`
+zplug will source `*.zsh` or `*.plugin.zsh` files in root of the project
+directory by default, unless a pattern is specified with the "of" tag.
+
+##### Examples
+The [zload](https://github.com/mollifier/zload) plugin lets you load functions
+as autoloading functions.
+
+```zsh
+zplug "mollifier/zload", as:plugin
+# Same as:
+zplug "mollifier/zload"
+```
+
+#### `command`
+zplug will see the plugin as a command and add it to `$PATH`.
+
+##### Examples
+The [git-cal](https://github.com/k4rthik/git-cal) command lets you see a
+GitHub contribution-like callender with the `git-cal` command.
+
+```zsh
+zplug "k4rthik/git-cal", as:command
+```
+
+### `of` tag
+Default value: `"*.zsh"`
+
+Use this tag if the file(s) you want to source do not match the default
+pattern or if there are directories that you want to add to your PATH.
+
+#### Examples
+* [rupa/z](https://github.com/rupa/z)
+    - make it easier to `cd` into "frecent" directories.
+* [rcmdnk/sentaku](https://github.com/rcmdnk/sentaku)
+    - easily make sentaku (selection, 選択) window in terminal
+* [tcnksm/docker-alias](https://github.com/tcnksm/docker-alias)
+    - Docker alias and functions
+
+```zsh
+# Source a file that isn't a .zsh files
+zplug "rupa/z", of:z.sh
+# Specify relative directory to add to PATH
+zplug "rcmdnk/sentaku", as:command, of:bin
+# Source someone else's zshrc
+zplug "tcnksm/docker-alias", of:zshrc
+# Use someone else's commands
+zplug "Jxck/dotfiles", as:command, of:"bin/{histuniq,color}"
+```
+
+### `from` tag
+Specify where to get the plugin from.
+
+Possible values: `github`, `bitbucket`, `oh-my-zsh`, `gh-r`, `gist`,
+`local`
+
+Default value: `github`
+
+* `github`
+    - if the repo is hosted on GitHub.
+* `bitbucket`
+    - if the repo is hosted on Bitbucket.
+* `oh-my-zsh`
+    - use plugins included in Oh My Zsh
+* `gh-r`
+    - grab binaries from GitHub Releases.
+* `gist`
+    - use file on GitHub Gist
+* `local`
+    - have zplug manage files on your local file system
+
+#### Examples
+* [peco/peco](https://github.com/peco/peco)
+    - Simplistic interactive filtering tool
+* [monochromegane/hoi](https://github.com/monochromegane/hoi)
+    - An easy file/message transfer tool using http file server.
+
+```zsh
+# from:gh-r
+zplug "peco/peco",          as:command, from:gh-r
+zplug "monochromegane/hoi", as:command, from:gh-r, of:"darwin_amd64"
+# from:oh-my-zsh
+# Note: see also the "nice" tag section when using completions from Oh My Zsh
+zplug "plugins/git",  from:oh-my-zsh, as:plugin
+zplug "plugins/brew", from:oh-my-zsh
+# from:gist
+zplug "b4b4r07/79ee61f7c140c63d2786", from:gist, as:command, of:"*.sh"
+# from:local
+zplug "~/.local_zshrc", from:local
+```
+
+### `at` and `commit` tags
+Specify the branch/tag or the commit that you want to use.
+
+#### Examples
+* [mollifier/anyframe](https://github.com/mollifier/anyframe)
+    - peco/percol/fzf wrapper plugin for zsh
+* [petdance/ack2](https://github.com/petdance/ack2)
+    - grep-like tool for searching large source trees
+
+```zsh
+# Note: commacd is only available for bash, but shown for the sake of demo
+zplug "shyiko/commacd",     at:develop
+zplug "mollifier/anyframe", commit:4c23cb60
+zplug "petdance/ack2",      as:command, at:2.14
+```
+
+### `file` tag
+Use this tag if you have a specific name that you want to install the plugin
+as.
+
+#### Examples
+* [b4b4r07/emoji-cli](https://github.com/b4b4r07/emoji-cli)
+    - Emoji completion on the command line
+
+```zsh
+# Install if jq command is not installed and rename JSON.sh to jq
+zplug "dominictarr/JSON.sh", if:"! which jq", file:jq
+# Install if jq is available
+zplug "b4b4r07/emoji-cli",   if:"which jq"
+```
+
+### `if` tag
+Source or add to `$PATH` only if the conditions are met.
+
+#### Examples
+```zsh
+# Use lib/clipboard plugin only on Mac
+zplug "lib/clipboard", from:oh-my-zsh, if:"[[ $OSTYPE == *darwin* ]]"
+```
+
+### `do` tag
+Specify commands to run after installation or update.
+
+#### Examples
+* [tj/n](https://github.com/tj/n)
+    - Node version management
+
+```zsh
+# Install the n command
+zplug "tj/n", do:"PREFIX=$ZPLUG_HOME make install"
+# But this is probably better since zplug can remove it when uninstalling
+zplug "tj/n", as:command, of:bin/n
+# Make all .sh files executable and add them to PATH
+zplug "b4b4r07/hello_bitbucket", \
+    as:command, \
+    from:bitbucket, \
+    do:"chmod 755 *.sh", \
+    of:"*.sh"
+```
+
+### `frozen` tag
+Default value: `0`
+
+Don't update unless explicitly specified.
+
+#### Examples
+```zsh
+zplug "b4b4r07/enhancd", frozen:1, at:v1
+```
+
+### `nice` tag
+Possible values: an integer in range [-20, 19] (inclusive)
+
+Default value: `0`
+
+Set the priority of the plugin. Plugins with higher niceness are loaded after
+plugins with lower niceness. Niceness of 10 or higher results in plugins being
+loaded after compinit is called.
+
+#### Examples
+* [knu/z](https://github.com/knu/z)
+    - A fork of [rupa/z](https://github.com/rupa/z) with much improved
+      zsh/bash completion and better results
+
+```zsh
+# Source after compinit to enable completion
+zplug "knu/z", of:z.sh, nice:10
+```
+
+### `ignore` tag
+Specify file(s) to ignore, relative to the project root. For oh-my-zsh plugins
+(i.e. when using `from:oh-my-zsh`), the project root is
+`$ZPLUG_HOME/repos/robbyrussell/oh-my-zsh`
+
+There is no need to specify the ignore tag if the plugin directory you want to
+load doesn't have any `*.zsh` files (e.g. only has files that start with an
+underscore like `_foo` for completion).
+
+#### Examples
+```zsh
+# plugins/golang is a completion plugin written in a .zsh file. There is no
+# need to source oh-my-zsh.sh in the project root directory, which overrides
+# environment variables and adds functions (see issue #56 for details).
+zplug "plugins/golang", from:oh-my-zsh, ignore:oh-my-zsh.sh, nice:10
+# There are no .zsh files in plugins/adb so no need to specify nice or ignore
+zplug "plugins/adb", from:oh-my-zsh
+```
+
+## Sample `.zshrc`
 This is an example `.zshrc` for zplug that demonstrates the use of various
 tags.
 
@@ -11,137 +276,6 @@ tags.
 # Essential
 source ~/.zplug/zplug
 
-# Basic usage
-#   The format is:
-#     zplug "USERNAME/REPONAME"
-#
-# Make sure to use double quotes to prevent shell expansion
-zplug "zsh-users/zsh-syntax-highlighting"
-
-# Using various tags. Default value (shown in parentheses) is used if
-# unspecified.
-
-# "as" tag (default: plugin)
-#   Values can be:
-#       plugin, command
-#
-#   - plugin
-#       zplug will source *.zsh or *.plugin.zsh files in root of the project
-#       directory (by default, unless a pattern is specified with the "of"
-#       tag).
-#   - command
-#       zplug will regard the plugin as UNIX command and add it to the $PATH.
-#
-# as:plugin
-zplug "mollifier/zload", as:plugin
-# Same as:
-zplug "mollifier/zload"
-# as:command
-zplug "k4rthik/git-cal", as:command
-
-# "of" tag (default: "*.zsh")
-#   Use this tag if the file(s) you want to source do not match the default
-#   pattern or if there is a directory that you want to add to your PATH.
-#
-# Source a file that aren't .zsh files
-zplug "rupa/z", of:z.sh
-# Specify relative directory to add to PATH
-zplug "rcmdnk/sentaku",      as:command, of:bin
-# Source someone else's zshrc
-zplug "tcnksm/docker-alias", of:zshrc
-# Use someone else's commands
-zplug "Jxck/dotfiles",       as:command, of:"bin/{histuniq,color}"
-
-# "from" tag (default: github)
-#   Values can be:
-#     github, bitbucket, oh-my-zsh, gh-r, gist
-#
-#   - github
-#       if the repo is hosted on GitHub.
-#   - bitbucket
-#       if the repo is hosted on Bitbucket.
-#   - oh-my-zsh
-#       use plugins included in Oh My Zsh
-#   - gh-r
-#       grab binaries from GitHub Releases.
-#   - gist
-#       use file on GitHub Gist
-#
-# from:gh-r
-zplug "peco/peco",          as:command, from:gh-r
-zplug "monochromegane/hoi", as:command, from:gh-r, of:"darwin_amd64"
-# from:oh-my-zsh
-# Note: see also the "nice" tag section
-zplug "plugins/git",  from:oh-my-zsh, as:plugin
-zplug "plugins/brew", from:oh-my-zsh
-# from:gist
-zplug "b4b4r07/79ee61f7c140c63d2786", from:gist, as:command, of:"*.sh"
-
-# "at" and "commit" tags
-#   at: or commit: tags lets you specify the branch/tag or the commit that you
-#   want to use.
-# branch/tag (at:) and commit (commit:) support
-# Note: commacd is only available for bash, but shown for the sake of demo
-zplug "shyiko/commacd",     at:develop
-zplug "mollifier/anyframe", commit:4c23cb60
-zplug "petdance/ack2",      as:command, at:2.14
-
-# "file" tag
-#   Use this tag if you have a specific name that you want to install the
-#   plugin as.
-#
-# "if" tag
-#   source or add to $PATH only if the conditions are met.
-#
-# Install if jq command is not installed and rename JSON.sh to jq
-zplug "dominictarr/JSON.sh", if:"! which jq", file:jq
-# Install if jq is available
-zplug "b4b4r07/emoji-cli",   if:"which jq"
-# Use lib/clipboard plugin only on Mac
-zplug "lib/clipboard", from:oh-my-zsh, if:"[[ $OSTYPE == *darwin* ]]"
-
-# "do" tag
-#   Specify the commands to run after installation/update.
-#
-# Install the n command
-zplug "tj/n", do:"PREFIX=$ZPLUG_HOME make install"
-# But this is probably a better choice
-zplug "tj/n", as:command, of:bin/n
-# Make all .sh files executable and add them to PATH
-zplug "b4b4r07/hello_bitbucket", \
-    as:command, \
-    from:bitbucket, \
-    do:"chmod 755 *.sh", \
-    of:"*.sh"
-
-# "frozen" tag (default: 0)
-#   Don't update unless explicitly specified.
-zplug "b4b4r07/enhancd", frozen:1, at:v1
-
-# "nice" tag (default: 0)
-#   Set the priority of the plugin. Plugins with higher niceness are loaded
-#   after plugins with lower niceness. Niceness of 10 or higher results in
-#   plugins being loaded after compinit is called.
-#
-# "ignore" tag
-#   Specify file(s) to ignore, relative to the project root. For oh-my-zsh
-#   plugins (i.e. when using from:oh-my-zsh), the project root is
-#   $ZPLUG_HOME/repos/robbyrussell/oh-my-zsh
-#
-#   There is no need to specify the ignore tag if the plugin directory you
-#   want to load doesn't have any *.zsh files (e.g. only has files that start
-#   with an underscore like _foo for completion).
-#
-# plugins/golang is a completion plugin written in a .zsh file. There is no
-# need to source oh-my-zsh.sh in the project root directory, which overrides
-# environment variables and adds functions (see issue #56 for details).
-zplug "plugins/golang", from:oh-my-zsh, ignore:oh-my-zsh.sh, nice:10
-# Source after compinit to enable completion
-zplug "knu/z", of:z.sh, nice:10
-# There are no .zsh files in plugins/adb so no need to specify nice or ignore
-zplug "plugins/adb", from:oh-my-zsh
-
-# Now a recap!
 # What does this do?
 zplug "junegunn/fzf-bin", \
     from:gh-r, \
@@ -151,16 +285,6 @@ zplug "junegunn/fzf-bin", \
     file:fzf
 # It grabs the binary of fzf-bin version 0.11.0 from GitHub Release and uses
 # the file that matches "*darwin*amd64" as a command called fzf!
-
-# Install plugins if there are plugins that have not been installed
-if ! zplug check --verbose; then
-    printf "Install? [y/N]: "
-    if read -q; then
-        echo; zplug install
-    else
-        echo
-    fi
-fi
 
 # Then, source plugins and add commands to $PATH
 zplug load --verbose
