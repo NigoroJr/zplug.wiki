@@ -46,16 +46,16 @@ zplug load
 You can use tags to customize the behavior of zplug. Here is
 a list of available tags.
 
-* `as`
-* `of`
-* `from`
-* `at` and `commit`
-* `file`
-* `if`
-* `do`
-* `frozen`
-* `nice`
-* `ignore`
+* [`as`](#as-tag)
+* [`of`](#of-tag)
+* [`from`](#from-tag)
+* [`at` and `commit`](#at-and-commit-tags)
+* [`file`](#file-tag)
+* [`if`](#if-tag)
+* [`do`](#do-tag)
+* [`frozen`](#frozen-tag)
+* [`nice`](#nice-tag)
+* [`ignore`](#ignore-tag)
 
 ### `as` tag
 Possible values: `plugin`, `command`
