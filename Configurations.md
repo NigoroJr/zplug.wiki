@@ -4,6 +4,19 @@ you with a sample `.zshrc` to get you started with your customization.
 
 * [Basic Usage](#basic-usage)
 * [Using Tags](#tags)
+    * [`as`](#as-tag)
+    * [`use`](#use-tag)
+    * [`from`](#from-tag)
+    * [`at`](#at-tags)
+    * [`rename_to`](#rename_to-tag)
+    * [`if`](#if-tag)
+    * [`hook-build`](#hook-build-tag)
+    * [`hook-load`](#hook-load-tag)
+    * [`frozen`](#frozen-tag)
+    * [`on`](#on-tag)
+    * [`lazy`](#lazy-tag)
+    * [`nice`](#nice-tag)
+    * [`ignore`](#ignore-tag)
 * [Sample `.zshrc`](#sample-zshrc)
 
 ## Basic usage
