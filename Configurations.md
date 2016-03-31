@@ -3,6 +3,7 @@ available tags and some features such as expressing dependencies, and provide
 you with a sample `.zshrc` to get you started with your customization.
 
 * [Basic Usage](#basic-usage)
+* [Subcommands](#subcommands)
 * [Using Tags](#tags)
     * [`as`](#as-tag)
     * [`use`](#use-tag)
@@ -58,6 +59,9 @@ fi
 
 zplug load
 ```
+
+## Subcommands
+TODO: table of subcommands like `install`, `check`, and options like `--version`
 
 ## Tags
 You can use tags to customize the behavior of zplug. Here is
