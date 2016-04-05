@@ -61,7 +61,20 @@ zplug load
 ```
 
 ## Subcommands
-TODO: table of subcommands like `install`, `check`, and options like `--version`
+
+zplug subcommands can be invoked with `zplug <command name> [options]`. Custom external commands can be used as well by creating a `zplug-mycmd` executable file and putting it in your `$PATH`, which can be invoked with `zplug mycmd`. The executable file doesn't need to be written as a shell script: it can be anything as long as it's executable.
+
+|  Command  | Description | Options |
+|-----------|-------------|---------|
+| `install` | Install packages in parallel | `--verbose`,`--select` |
+| `load`    | Source installed plugins and add installed commands to `$PATH` | `--verbose` |
+| `list`    | List installed packages (more specifically, view the associative array `$zplugs`) | `--select` |
+| `update`  | Update installed packages in parallel | `--self`,`--select` |
+| `check`   | Return true if all packages are installed, false otherwise | `--verbose` |
+| `status`  | Check if the remote repositories are up to date | `--select` |
+| `clean`   | Remove orphaned repositories | `--force`,`--select` |
+| `clear`   | Remove the cache file | (None) |
+| `info`    | Show the information such as the source URL and tag values for the given package | (None) |
 
 ## Tags
 You can use tags to customize the behavior of zplug. Here is
