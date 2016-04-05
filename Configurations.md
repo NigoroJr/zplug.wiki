@@ -9,7 +9,7 @@ you with a sample `.zshrc` to get you started with your customization.
     * [`use`](#use-tag)
     * [`from`](#from-tag)
     * [`at`](#at-tags)
-    * [`rename_to`](#rename_to-tag)
+    * [`rename-to`](#rename-to-tag)
     * [`if`](#if-tag)
     * [`hook-build`](#hook-build-tag)
     * [`hook-load`](#hook-load-tag)
@@ -71,7 +71,7 @@ a list of available tags.
 * [`use`](#use-tag)
 * [`from`](#from-tag)
 * [`at`](#at-tags)
-* [`rename_to`](#rename_to-tag)
+* [`rename-to`](#rename-to-tag)
 * [`if`](#if-tag)
 * [`hook-build`](#hook-build-tag)
 * [`hook-load`](#hook-load-tag)
@@ -203,7 +203,7 @@ Source or add to `$PATH` only if the conditions are met.
 zplug "lib/clipboard", from:oh-my-zsh, if:"[[ $OSTYPE == *darwin* ]]"
 ```
 
-### `rename_to` tag
+### `rename-to` tag
 Use this tag if you have a specific name that you want to install the package
 as.
 
@@ -213,11 +213,11 @@ as.
 
 ```zsh
 # Install if jq command is not installed and rename JSON.sh to jq
-zplug "dominictarr/JSON.sh", as:command, if:"(( ! $+commands[jq] ))", rename_to:jq
+zplug "dominictarr/JSON.sh", as:command, if:"(( ! $+commands[jq] ))", rename-to:jq
 # Install if jq is available
 zplug "b4b4r07/emoji-cli", as:command, if:"(( $+commands[jq] ))"
 # Rename fzf-bin to fzf
-zplug "junegunn/fzf-bin", from:gh-r, as:command, rename_to:fzf
+zplug "junegunn/fzf-bin", from:gh-r, as:command, rename-to:fzf
 ```
 
 ### `hook-build` tag
@@ -263,7 +263,7 @@ zplug "b4b4r07/emoji-cli", if:"which jq"
 zplug "stedolan/jq", \
     from:gh-r, \
     as:command, \
-    rename_to:jq, \
+    rename-to:jq, \
     on:"b4b4r07/emoji-cli"
 ```
 
@@ -331,7 +331,7 @@ zplug "junegunn/fzf-bin", \
     at:0.11.0, \
     as:command, \
     use:"*darwin*amd64*", \
-    rename_to:fzf
+    rename-to:fzf
 # It grabs the binary of fzf-bin version 0.11.0 from GitHub Release and uses
 # the file that matches "*darwin*amd64" as a command called fzf!
 
